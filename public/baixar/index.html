@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#4f46e5" />
   <title>Baixar o IgnisMind</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <!-- O manifest aqui faz o Chrome oferecer a instalação já nesta página -->
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <style>
     :root { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; color: #1e1b2e; background: #f7f5ff; line-height: 1.55; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; box-sizing: border-box; }
@@ -33,7 +36,8 @@
     <p class="sub">Aprendizagem adaptada à sua mente.</p>
 
     <a class="btn primario" id="apk" href="../ignismind.apk" download>🤖 Baixar para Android (APK)</a>
-    <a class="btn secundario" href="../">📲 Abrir e instalar como app (Android e iPhone)</a>
+    <a class="btn secundario" id="instalar" href="../">📲 Instalar como app (Android e iPhone)</a>
+    <p class="muted" id="instalado" hidden>✅ App instalado! Procure o ícone do IgnisMind na tela inicial.</p>
 
     <details id="ajuda-android">
       <summary>Como instalar no Android</summary>
@@ -59,12 +63,46 @@
     <p class="muted">Protótipo do projeto Jovem Programador (Senac).</p>
   </main>
   <script>
-    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var btn = document.getElementById('instalar');
+    var promptEvt = null;
+
+    if (ios) {
       document.getElementById('apk').style.display = 'none';
       document.getElementById('ajuda-ios').open = true;
     } else if (/android/i.test(navigator.userAgent)) {
       document.getElementById('ajuda-android').open = true;
     }
+
+    // Registra o service worker do app para que esta página já seja instalável
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+    }
+
+    // Guarda o pedido de instalação do Chrome para disparar no clique
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      promptEvt = e;
+    });
+    window.addEventListener('appinstalled', function () {
+      document.getElementById('instalado').hidden = false;
+    });
+
+    btn.addEventListener('click', function (e) {
+      if (promptEvt) {
+        // Android/Chrome: abre direto a janela "Instalar app"
+        e.preventDefault();
+        promptEvt.prompt();
+        promptEvt.userChoice.then(function () { promptEvt = null; });
+      } else if (ios) {
+        // iPhone: a Apple não permite instalar por botão; mostra o passo a passo
+        e.preventDefault();
+        var d = document.getElementById('ajuda-ios');
+        d.open = true;
+        d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      // Sem pedido disponível (já instalado ou navegador sem suporte): abre o app normalmente
+    });
   </script>
 </body>
 </html>
