@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Baixar o IgnisMind</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; color: #1e1b2e; background: #f7f5ff; line-height: 1.55; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; box-sizing: border-box; }
+    main { width: min(460px, 100%); background: #fff; border: 1px solid #e3e0f3; border-radius: 20px; padding: 28px 22px; text-align: center; }
+    img.logo { width: 96px; height: 96px; }
+    h1 { margin: 12px 0 4px; font-size: 1.8rem; }
+    .sub { color: #5b5873; margin: 0 0 20px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 14px; font-weight: 700; font-size: 1.05rem; text-decoration: none; margin: 10px 0; padding: 10px 16px; }
+    .primario { background: #4f46e5; color: #fff; }
+    .secundario { background: #fff; color: #1e1b2e; border: 1.5px solid #e3e0f3; }
+    .btn:focus-visible { outline: 3px solid #f97316; outline-offset: 2px; }
+    details { text-align: left; margin-top: 14px; border-top: 1px solid #e3e0f3; padding-top: 12px; }
+    summary { font-weight: 700; cursor: pointer; min-height: 32px; }
+    li { margin-bottom: 6px; }
+    .qr { margin-top: 18px; }
+    .qr img { width: 180px; height: 180px; }
+    .muted { color: #5b5873; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../icon-192.png" alt="" />
+    <h1>IgnisMind</h1>
+    <p class="sub">Aprendizagem adaptada à sua mente.</p>
+
+    <a class="btn primario" id="apk" href="../ignismind.apk" download>🤖 Baixar para Android (APK)</a>
+    <a class="btn secundario" href="../">📲 Abrir e instalar como app (Android e iPhone)</a>
+
+    <details id="ajuda-android">
+      <summary>Como instalar no Android</summary>
+      <ol>
+        <li>Toque em <strong>Baixar para Android</strong> e abra o arquivo baixado.</li>
+        <li>Se aparecer o aviso, permita <strong>instalar apps desta fonte</strong>.</li>
+        <li>Se o Play Protect avisar "app não verificado", toque em <strong>Instalar mesmo assim</strong> (normal para apps fora da Play Store).</li>
+      </ol>
+    </details>
+    <details id="ajuda-ios">
+      <summary>Como instalar no iPhone</summary>
+      <ol>
+        <li>Toque em <strong>Abrir e instalar como app</strong> (no <strong>Safari</strong>).</li>
+        <li>Toque em <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+        <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+      </ol>
+    </details>
+
+    <div class="qr">
+      <img src="qr.svg" alt="QR code para esta página de download" />
+      <p class="muted">Aponte a câmera do celular para instalar.</p>
+    </div>
+    <p class="muted">Protótipo do projeto Jovem Programador (Senac).</p>
+  </main>
+  <script>
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      document.getElementById('apk').style.display = 'none';
+      document.getElementById('ajuda-ios').open = true;
+    } else if (/android/i.test(navigator.userAgent)) {
+      document.getElementById('ajuda-android').open = true;
+    }
+  </script>
+</body>
+</html>
