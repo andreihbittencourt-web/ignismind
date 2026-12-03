@@ -35,7 +35,8 @@ export default defineConfig({
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\/baixar\//, /\.apk$/, /\/\.well-known\//],
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
-        globIgnores: ['**/*.apk'],
+        // A página de download sempre vem da internet (nunca de cache antigo)
+        globIgnores: ['**/*.apk', 'baixar/**'],
       },
     }),
   ],
