@@ -27,9 +27,29 @@
     .qr { margin-top: 18px; }
     .qr img { width: 180px; height: 180px; }
     .muted { color: #5b5873; font-size: 0.85rem; }
+    /* Tela de instalação: qualquer toque abre o "Instalar aplicativo" do Chrome */
+    .instalar-tela {
+      position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; text-align: center; color: #fff; cursor: pointer;
+      background: radial-gradient(circle at 50% 40%, #2a1f5c 0%, #120d2a 60%, #07051a 100%);
+    }
+    .instalar-tela[hidden] { display: none; }
+    .instalar-tela img { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 20px 60px rgb(124 58 237 / 0.55); animation: pulsa 1.6s ease-in-out infinite; }
+    .instalar-tela h2 { margin: 8px 0 0; font-size: 1.7rem; }
+    .instalar-tela .toque { margin-top: 18px; padding: 14px 26px; border-radius: 999px; background: #4f46e5; font-weight: 700; font-size: 1.1rem; }
+    .instalar-tela .alt { color: rgb(255 255 255 / 0.7); font-size: 0.9rem; text-decoration: underline; background: none; border: 0; font: inherit; cursor: pointer; padding: 10px; }
+    @keyframes pulsa { 50% { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { .instalar-tela img { animation: none; } }
   </style>
 </head>
 <body>
+  <div class="instalar-tela" id="tela-instalar" role="button" tabindex="0" aria-label="Toque para instalar o IgnisMind" hidden>
+    <img src="../icon-192.png" alt="" />
+    <h2>Instalar o IgnisMind</h2>
+    <p>Aprendizagem adaptada à sua mente.</p>
+    <span class="toque">👆 Toque em qualquer lugar para instalar</span>
+    <button type="button" class="alt" id="ver-opcoes">Ver outras opções de instalação</button>
+  </div>
   <main>
     <img class="logo" src="../icon-192.png" alt="" />
     <h1>IgnisMind</h1>
@@ -79,12 +99,34 @@
       navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
     }
 
-    // Guarda o pedido de instalação do Chrome para disparar no clique
+    // O Chrome só deixa abrir "Instalar aplicativo" a partir de um toque do usuário.
+    // Por isso, assim que o app fica instalável, a página vira uma tela inteira
+    // em que QUALQUER toque abre a janela de instalação.
+    var tela = document.getElementById('tela-instalar');
+    function abrirInstalacao() {
+      if (!promptEvt) return;
+      var evt = promptEvt;
+      promptEvt = null;
+      tela.hidden = true;
+      evt.prompt();
+      evt.userChoice.then(function (r) {
+        if (r.outcome !== 'accepted') promptEvt = null;
+      });
+    }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       promptEvt = e;
+      tela.hidden = false;
+    });
+    tela.addEventListener('click', function (e) {
+      if (e.target.id === 'ver-opcoes') { tela.hidden = true; return; }
+      abrirInstalacao();
+    });
+    tela.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirInstalacao(); }
     });
     window.addEventListener('appinstalled', function () {
+      tela.hidden = true;
       document.getElementById('instalado').hidden = false;
     });
 
@@ -92,8 +134,7 @@
       if (promptEvt) {
         // Android/Chrome: abre direto a janela "Instalar app"
         e.preventDefault();
-        promptEvt.prompt();
-        promptEvt.userChoice.then(function () { promptEvt = null; });
+        abrirInstalacao();
       } else if (ios) {
         // iPhone: a Apple não permite instalar por botão; mostra o passo a passo
         e.preventDefault();
