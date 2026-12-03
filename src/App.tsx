@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { AppProvider } from './state'
 import { pararFala } from './components'
 import { BoasVindas, DisciplinaPage, Login, Mapeamento, Painel } from './pages'
+import { Splash } from './splash'
 
 function AoTrocarDeTela() {
   const { pathname } = useLocation()
@@ -16,6 +17,7 @@ function AoTrocarDeTela() {
 export default function App() {
   return (
     <AppProvider>
+      <Splash />
       <HashRouter>
         <AoTrocarDeTela />
         <Routes>

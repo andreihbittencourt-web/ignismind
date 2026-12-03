@@ -20,6 +20,7 @@ export type A11y = {
   fonte: number
   espacamento: boolean
   menosAnimacoes: boolean
+  somAbertura: boolean
 }
 
 const PERFIL_INICIAL: Perfil = {
@@ -36,7 +37,7 @@ const PERFIL_INICIAL: Perfil = {
   mapeado: false,
 }
 
-const A11Y_INICIAL: A11y = { tema: 'claro', fonte: 100, espacamento: false, menosAnimacoes: false }
+const A11Y_INICIAL: A11y = { tema: 'claro', fonte: 100, espacamento: false, menosAnimacoes: false, somAbertura: true }
 
 function usePersisted<T>(key: string, inicial: T) {
   const [v, setV] = useState<T>(() => {

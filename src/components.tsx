@@ -162,6 +162,10 @@ function A11yPanel({ onClose }: { onClose: () => void }) {
         <input type="checkbox" checked={a11y.menosAnimacoes} onChange={(e) => setA11y((a) => ({ ...a, menosAnimacoes: e.target.checked }))} />
         Menos animações (Modo Calmo)
       </label>
+      <label className="toggle">
+        <input type="checkbox" checked={a11y.somAbertura} onChange={(e) => setA11y((a) => ({ ...a, somAbertura: e.target.checked }))} />
+        Som na abertura do app
+      </label>
       <div className="modal-rodape">
         <InstallButton />
       </div>
